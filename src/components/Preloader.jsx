@@ -5,7 +5,7 @@ import gsap from 'gsap';
 import { WEDDING_CONFIG } from '@/data/weddingData';
 import styles from './Preloader.module.css';
 
-export default function Preloader({ onComplete }) {
+export default function Preloader({ onComplete, onFadeStart }) {
   const wrapRef = useRef(null);
   const barRef = useRef(null);
   const [percent, setPercent] = useState(0);
@@ -16,6 +16,7 @@ export default function Preloader({ onComplete }) {
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReducedMotion) {
+      onFadeStart?.();
       onComplete();
       return undefined;
     }
@@ -39,8 +40,9 @@ export default function Preloader({ onComplete }) {
       wrapRef.current,
       {
         opacity: 0,
-        duration: 0.45,
+        duration: 0.38,
         ease: 'power2.inOut',
+        onStart: () => onFadeStart?.(),
       },
       '+=0.12'
     );
@@ -48,7 +50,7 @@ export default function Preloader({ onComplete }) {
     return () => {
       tl.kill();
     };
-  }, [onComplete]);
+  }, [onComplete, onFadeStart]);
 
   return (
     <div

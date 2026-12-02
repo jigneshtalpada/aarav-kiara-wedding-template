@@ -72,28 +72,46 @@ export default function SmoothScrollProvider({ children, initialLocked = true })
     };
   }, []);
 
-  useEffect(() => {
-    lockedRef.current = locked;
-    const lenis = lenisRef.current;
+  const applyScrollLock = useCallback((nextLocked) => {
+    lockedRef.current = nextLocked;
+    setLocked(nextLocked);
+
     if (typeof document !== 'undefined') {
-      document.body.style.overflow = locked ? 'hidden' : '';
+      document.body.style.overflow = nextLocked ? 'hidden' : '';
     }
+
+    const lenis = lenisRef.current;
     if (!lenis) return;
 
-    if (locked) {
+    if (nextLocked) {
       lenis.stop();
     } else {
       lenis.start();
       ScrollTrigger.refresh();
+    }
+  }, []);
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.body.style.overflow = locked ? 'hidden' : '';
     }
   }, [locked]);
 
   const scrollTo = useCallback((target, options = {}) => {
     const lenis = lenisRef.current;
     if (lenis) {
+      if (lenis.isStopped) {
+        lockedRef.current = false;
+        setLocked(false);
+        if (typeof document !== 'undefined') {
+          document.body.style.overflow = '';
+        }
+        lenis.start();
+      }
       lenis.scrollTo(target, {
         offset: -72,
         duration: 1.35,
+        force: true,
         ...options,
       });
       return;
@@ -115,7 +133,7 @@ export default function SmoothScrollProvider({ children, initialLocked = true })
     <SmoothScrollContext.Provider
       value={{
         scrollTo,
-        setScrollLocked: setLocked,
+        setScrollLocked: applyScrollLock,
         refreshScroll,
       }}
     >

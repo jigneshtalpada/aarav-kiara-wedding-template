@@ -34,8 +34,8 @@ export const WEDDING_CONFIG = {
       'Private palace golf carts await guests at the Surya Gate entrance throughout all four celebrations.',
   },
   music: {
-    title: 'Raag Yaman · Palace Twilight',
-    subtitle: 'Ambient Sitar & Tanpura Resonance',
+    title: 'Eternal Vows · Romantic Theme',
+    subtitle: 'Warm Piano, Strings & Harp Resonance',
     audioSrc: '',
   },
   scratchCard: {

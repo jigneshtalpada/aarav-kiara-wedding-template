@@ -27,14 +27,26 @@ import FooterSection from './FooterSection';
 
 function WeddingPageContent() {
   const [preloaderDone, setPreloaderDone] = useState(false);
+  const [introReady, setIntroReady] = useState(false);
+  const [introOpening, setIntroOpening] = useState(false);
   const [introDone, setIntroDone] = useState(false);
   const { setScrollLocked, refreshScroll, scrollTo } = useSmoothScroll();
 
+  const handlePreloaderFadeStart = useCallback(() => {
+    setIntroReady(true);
+  }, []);
+
   const handlePreloaderComplete = useCallback(() => {
+    setIntroReady(true);
     setPreloaderDone(true);
   }, []);
 
+  const handleIntroOpenStart = useCallback(() => {
+    setIntroOpening(true);
+  }, []);
+
   const handleIntroComplete = useCallback(() => {
+    setIntroOpening(true);
     setIntroDone(true);
     setScrollLocked(false);
     setTimeout(() => {
@@ -44,6 +56,8 @@ function WeddingPageContent() {
 
   const handleReplayIntro = useCallback(() => {
     scrollTo(0, { immediate: true });
+    setIntroReady(true);
+    setIntroOpening(false);
     setIntroDone(false);
     setScrollLocked(true);
   }, [scrollTo, setScrollLocked]);
@@ -52,10 +66,19 @@ function WeddingPageContent() {
     <>
       <CustomCursor />
 
-      {!preloaderDone && <Preloader onComplete={handlePreloaderComplete} />}
+      {!preloaderDone && (
+        <Preloader
+          onFadeStart={handlePreloaderFadeStart}
+          onComplete={handlePreloaderComplete}
+        />
+      )}
 
-      {preloaderDone && !introDone && (
-        <EnvelopeIntro onComplete={handleIntroComplete} />
+      {!introDone && (
+        <EnvelopeIntro
+          ready={introReady}
+          onOpenStart={handleIntroOpenStart}
+          onComplete={handleIntroComplete}
+        />
       )}
 
       {introDone && <FloralOverlay />}
@@ -63,24 +86,30 @@ function WeddingPageContent() {
       <Navbar visible={introDone} onReplayIntro={handleReplayIntro} />
       <MusicPlayer visible={introDone} />
 
-      <main>
-        <HeroSection introDone={introDone} />
-        <InvitationSection />
-        <HorizontalStorySection />
-        <StorySection />
-        <MemoriesSection />
-        <CountdownSection />
-        <EventsSection />
-        <GallerySection />
-        <ScratchCardSection />
-        <VenueSection />
-        <RsvpSection />
-        <GiftSection />
-        <GuestInteractionsSection />
-        <FinalMessageSection />
-      </main>
+      <div
+        style={{
+          visibility: introDone || introOpening ? 'visible' : 'hidden',
+        }}
+      >
+        <main>
+          <HeroSection introDone={introDone} />
+          <InvitationSection />
+          <HorizontalStorySection />
+          <StorySection />
+          <MemoriesSection />
+          <CountdownSection />
+          <EventsSection />
+          <GallerySection />
+          <ScratchCardSection />
+          <VenueSection />
+          <RsvpSection />
+          <GiftSection />
+          <GuestInteractionsSection />
+          <FinalMessageSection />
+        </main>
 
-      <FooterSection onReplayIntro={handleReplayIntro} />
+        <FooterSection onReplayIntro={handleReplayIntro} />
+      </div>
     </>
   );
 }

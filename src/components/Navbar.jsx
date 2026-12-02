@@ -84,7 +84,14 @@ export default function Navbar({ visible, onReplayIntro }) {
 
   const handleLinkClick = (e, href) => {
     e.preventDefault();
+    const wasOverlayOpen = overlayOpen;
     closeMenu();
+    if (wasOverlayOpen) {
+      requestAnimationFrame(() => {
+        scrollTo(href);
+      });
+      return;
+    }
     scrollTo(href);
   };
 

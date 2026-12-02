@@ -22,8 +22,13 @@ const DUST_PARTICLES = [
   { id: 'd10', left: '74%', top: '82%', delay: '-3.5s', size: 3 },
 ];
 
-export default function EnvelopeIntro({ onComplete }) {
+export default function EnvelopeIntro({
+  onComplete,
+  onOpenStart,
+  ready = true,
+}) {
   const overlayRef = useRef(null);
+  const topControlsRef = useRef(null);
   const sealRef = useRef(null);
   const sealLeftRef = useRef(null);
   const sealRightRef = useRef(null);
@@ -41,11 +46,40 @@ export default function EnvelopeIntro({ onComplete }) {
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (prefersReducedMotion) return undefined;
+    const revealTargets = [
+      titleRef.current,
+      stageRef.current,
+      hintRef.current,
+    ];
+
+    if (!ready) {
+      if (!prefersReducedMotion) {
+        gsap.set(revealTargets, { opacity: 0, y: 20 });
+        gsap.set(topControlsRef.current, { opacity: 0 });
+      }
+      return undefined;
+    }
+
+    if (prefersReducedMotion) {
+      gsap.set([...revealTargets, topControlsRef.current], {
+        opacity: 1,
+        y: 0,
+      });
+      return undefined;
+    }
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        [titleRef.current, stageRef.current, hintRef.current],
+        topControlsRef.current,
+        { opacity: 0 },
+        {
+          opacity: 1,
+          duration: 0.6,
+          ease: 'power2.out',
+        }
+      );
+      gsap.fromTo(
+        revealTargets,
         { opacity: 0, y: 20 },
         {
           opacity: 1,
@@ -58,11 +92,12 @@ export default function EnvelopeIntro({ onComplete }) {
     }, overlayRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [ready]);
 
   const handleOpen = () => {
-    if (isOpening) return;
+    if (!ready || isOpening) return;
     setIsOpening(true);
+    onOpenStart?.();
 
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
@@ -170,9 +205,10 @@ export default function EnvelopeIntro({ onComplete }) {
   return (
     <div
       ref={overlayRef}
-      className={`${styles.overlay} paperTexture`}
+      className={`${styles.overlay} ${!ready ? styles.notReady : ''} paperTexture`}
       role="dialog"
       aria-modal="true"
+      aria-hidden={!ready}
       aria-label="Wedding Invitation Envelope"
     >
       <div className={styles.frameBorder} aria-hidden="true" />
@@ -195,11 +231,12 @@ export default function EnvelopeIntro({ onComplete }) {
       </div>
 
       {/* Top Controls: Sound Toggle & Skip Intro */}
-      <div className={styles.topControls}>
+      <div ref={topControlsRef} className={styles.topControls}>
         <button
           type="button"
           className={styles.soundBtn}
           onClick={togglePlay}
+          disabled={!ready}
           aria-pressed={isPlaying}
           aria-label={isPlaying ? 'Pause ambient music' : 'Play ambient music'}
         >
@@ -215,7 +252,7 @@ export default function EnvelopeIntro({ onComplete }) {
           type="button"
           className={styles.skipBtn}
           onClick={onComplete}
-          disabled={isOpening}
+          disabled={!ready || isOpening}
         >
           Skip Intro
         </button>
@@ -292,7 +329,7 @@ export default function EnvelopeIntro({ onComplete }) {
               type="button"
               className={styles.openBtn}
               onClick={handleOpen}
-              disabled={isOpening}
+              disabled={!ready || isOpening}
             >
               <span>Open Invitation</span>
             </button>
