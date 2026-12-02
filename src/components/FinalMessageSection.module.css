@@ -1,0 +1,61 @@
+.section {
+  position: relative;
+  min-height: clamp(500px, 76vh, 760px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--charcoal);
+  color: var(--ivory);
+  padding: clamp(4.5rem, 10vw, 8rem) var(--gutter);
+}
+
+.mediaBg {
+  position: absolute;
+  inset: -4% 0;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(36, 32, 29, 0.56) 0%,
+    rgba(36, 32, 29, 0.82) 100%
+  );
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.35rem;
+}
+
+.quote {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 5.6vw, 4.4rem);
+  line-height: 1.15;
+  color: var(--ivory);
+}
+
+.couple {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.3vw, 1.65rem);
+  color: #DEC18A;
+  margin-top: 0.4rem;
+}
+
+.date {
+  font-size: 0.75rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(233, 223, 208, 0.85);
+}

@@ -1,0 +1,155 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(4.5rem, 8vw, 7.25rem);
+  background-color: var(--beige);
+  border-top: 1px solid rgba(198, 164, 106, 0.34);
+  border-bottom: 1px solid rgba(198, 164, 106, 0.34);
+}
+
+.bgMedia {
+  position: absolute;
+  inset: 0;
+  opacity: 0.24;
+  pointer-events: none;
+}
+
+.bgVeil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(233, 223, 208, 0.86) 0%,
+    rgba(233, 223, 208, 0.72) 50%,
+    rgba(233, 223, 208, 0.9) 100%
+  );
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+}
+
+.frame {
+  position: relative;
+  border: 1px solid rgba(198, 164, 106, 0.55);
+  padding: clamp(2.25rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3rem);
+  background-color: rgba(248, 245, 239, 0.82);
+  backdrop-filter: blur(4px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.3rem;
+}
+
+.frame::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(84, 29, 42, 0.1);
+  pointer-events: none;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
+  color: var(--charcoal);
+  line-height: 1.12;
+}
+
+.cardsRow {
+  width: 100%;
+  max-width: 780px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem;
+  margin-block: 0.75rem;
+}
+
+.cardGroup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.digitCard {
+  width: 100%;
+  padding: clamp(1.25rem, 3vw, 2rem) 0.75rem;
+  background-color: var(--ivory);
+  border: 1px solid rgba(198, 164, 106, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.digitWindow {
+  position: relative;
+  height: clamp(2.8rem, 6vw, 4.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.number {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5.6vw, 4.25rem);
+  line-height: 1;
+  color: var(--burgundy);
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--charcoal-muted);
+}
+
+.separator {
+  display: none;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--champagne);
+}
+
+.weddingDayMessage {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  color: var(--burgundy);
+  max-width: 44ch;
+  padding: 1.5rem;
+  border: 1px solid rgba(198, 164, 106, 0.45);
+}
+
+.footerMeta {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--charcoal-soft);
+}
+
+@media (min-width: 720px) {
+  .cardsRow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .cardGroup {
+    flex: 1;
+  }
+
+  .separator {
+    display: inline-block;
+  }
+}

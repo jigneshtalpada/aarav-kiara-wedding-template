@@ -1,0 +1,139 @@
+.section {
+  padding-block: var(--section-space);
+  background-color: var(--ivory);
+  position: relative;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.9rem;
+  margin-bottom: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3.5rem, 7vw, 6rem);
+}
+
+.spineTrack {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 15px;
+  width: 1px;
+  background-color: rgba(198, 164, 106, 0.28);
+}
+
+.spineFill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--burgundy) 0%, var(--champagne) 100%);
+  transform-origin: top center;
+}
+
+.chapter {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  padding-left: 2.75rem;
+  align-items: center;
+}
+
+.nodeDot {
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background-color: var(--ivory);
+  border: 1px solid var(--champagne);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--burgundy);
+  z-index: 2;
+}
+
+.imageFrame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(198, 164, 106, 0.32);
+}
+
+.portrait {
+  aspect-ratio: 4 / 5;
+}
+
+.landscape {
+  aspect-ratio: 3 / 2;
+}
+
+.textCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.chapterDate {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+.chapterTitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  line-height: 1.1;
+  color: var(--charcoal);
+}
+
+.chapterBody {
+  font-size: 0.98rem;
+  line-height: 1.78;
+  color: var(--charcoal-soft);
+  max-width: 44ch;
+}
+
+@media (min-width: 900px) {
+  .spineTrack {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .chapter {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(3.5rem, 7vw, 7rem);
+    padding-left: 0;
+  }
+
+  .nodeDot {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 38px;
+    height: 38px;
+    font-size: 0.95rem;
+  }
+
+  .reversed .mediaCol {
+    order: 2;
+  }
+
+  .reversed .textCol {
+    order: 1;
+    align-items: flex-end;
+    text-align: right;
+  }
+}

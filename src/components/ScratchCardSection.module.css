@@ -1,0 +1,110 @@
+.section {
+  padding-block: clamp(4.5rem, 8vw, 7rem);
+  background-color: var(--ivory);
+  border-top: 1px solid rgba(198, 164, 106, 0.25);
+}
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+}
+
+.cardShell {
+  position: relative;
+  width: min(100%, 520px);
+  min-height: 250px;
+  margin-top: 0.75rem;
+  border: 1px solid rgba(198, 164, 106, 0.55);
+  background-color: var(--ivory-deep);
+  overflow: hidden;
+  box-shadow: 0 18px 40px -24px rgba(36, 32, 29, 0.2);
+}
+
+.revealedLayer {
+  position: relative;
+  z-index: 1;
+  min-height: 270px;
+  padding: 1.75rem clamp(1.25rem, 4vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.revealedThumb {
+  position: relative;
+  width: 112px;
+  height: 76px;
+  border: 1px solid rgba(198, 164, 106, 0.55);
+  overflow: hidden;
+  margin-bottom: 0.25rem;
+}
+
+.sparkIcon {
+  color: var(--champagne);
+}
+
+.hiddenTitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+  color: var(--burgundy);
+  line-height: 1.15;
+}
+
+.hiddenSub {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+}
+
+.hiddenDetails {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--charcoal-soft);
+  max-width: 40ch;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  touch-action: none;
+  cursor: crosshair;
+  transition: opacity 0.65s var(--ease-editorial);
+}
+
+.canvasDone {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.progressLabel {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--charcoal-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.actionBtn {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  border-bottom: 1px solid rgba(84, 29, 42, 0.38);
+  padding-bottom: 0.15rem;
+}

@@ -1,0 +1,309 @@
+.section {
+  padding-block: var(--section-space);
+  background-color: var(--beige);
+}
+
+.card {
+  background-color: var(--ivory);
+  border: 1px solid rgba(198, 164, 106, 0.42);
+  padding: clamp(1.5rem, 5vw, 3.75rem) clamp(1.4rem, 5vw, 4.25rem);
+}
+
+.rsvpBanner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  min-height: 170px;
+  overflow: hidden;
+  border: 1px solid rgba(198, 164, 106, 0.38);
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.subtext {
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: var(--charcoal-soft);
+  max-width: 50ch;
+}
+
+.rule {
+  width: 180px;
+  color: var(--champagne);
+  margin-top: 0.35rem;
+}
+
+/* 3-Step Progress Indicator */
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.85rem, 3vw, 2.25rem);
+  margin-top: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.stepItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.48;
+  transition: opacity 0.3s ease;
+}
+
+.stepActive,
+.stepDone {
+  opacity: 1;
+}
+
+.stepCircle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 164, 106, 0.65);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--burgundy);
+}
+
+.stepActive .stepCircle {
+  background-color: var(--burgundy);
+  border-color: var(--burgundy);
+  color: var(--ivory);
+}
+
+.stepDone .stepCircle {
+  background-color: rgba(198, 164, 106, 0.25);
+}
+
+.stepLabel {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+}
+
+/* Step 1 */
+.stepOne {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.stepQuestion {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+  color: var(--charcoal);
+  text-align: center;
+}
+
+.attendanceCards {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.attendCard {
+  padding: 1.5rem 1.35rem;
+  border: 1px solid rgba(36, 32, 29, 0.2);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  transition: all 0.3s var(--ease-editorial);
+}
+
+.attendCard:hover {
+  border-color: var(--burgundy);
+}
+
+.attendCardActive {
+  background-color: var(--burgundy);
+  border-color: var(--burgundy);
+  color: var(--ivory);
+}
+
+.attendTitle {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+}
+
+.attendDesc {
+  font-size: 0.86rem;
+  opacity: 0.82;
+}
+
+.navRow {
+  display: flex;
+  justify-content: center;
+}
+
+/* Step 2 Form */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.rowTwo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--charcoal-muted);
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 0.88rem 1rem;
+  background-color: var(--ivory);
+  border: 1px solid rgba(36, 32, 29, 0.2);
+  font-size: 0.96rem;
+  color: var(--charcoal);
+  border-radius: 0;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--burgundy);
+  background-color: #FFFFFF;
+}
+
+.inputError {
+  border-color: #9E2A2B;
+}
+
+.errorText {
+  font-size: 0.78rem;
+  color: #9E2A2B;
+}
+
+.stepTwoActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.85rem 1.35rem;
+  border: 1px solid rgba(36, 32, 29, 0.24);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+}
+
+.submitBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.98rem 2.2rem;
+  background-color: var(--burgundy);
+  color: var(--ivory);
+  border: 1px solid var(--burgundy);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease;
+}
+
+.submitBtn:hover {
+  background-color: var(--burgundy-deep);
+}
+
+/* Step 3 Confirmation */
+.confirmation {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 0;
+}
+
+.confirmBadge {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1px solid var(--champagne);
+  background-color: rgba(84, 29, 42, 0.08);
+  color: var(--burgundy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.confirmTitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  color: var(--charcoal);
+}
+
+.confirmCopy {
+  font-size: 0.95rem;
+  color: var(--charcoal-soft);
+  max-width: 48ch;
+  line-height: 1.7;
+}
+
+.confirmActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.resetBtn {
+  padding: 0.92rem 1.65rem;
+  border: 1px solid rgba(36, 32, 29, 0.28);
+  font-size: 0.74rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+}
+
+@media (min-width: 720px) {
+  .attendanceCards,
+  .rowTwo {
+    grid-template-columns: 1fr 1fr;
+  }
+}

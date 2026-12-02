@@ -1,0 +1,406 @@
+.section {
+  padding-block: var(--section-space);
+  background-color: var(--ivory);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.9rem;
+  margin-bottom: clamp(3rem, 6vw, 4.75rem);
+}
+
+.scheduleWrap {
+  width: 100%;
+  max-width: 820px;
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  position: relative;
+}
+
+.scheduleLine {
+  display: none;
+}
+
+.scheduleGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.scheduleNode {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.85rem 0.75rem;
+  border: 1px solid rgba(198, 164, 106, 0.42);
+  background-color: var(--ivory);
+  transition: all 0.3s var(--ease-editorial);
+}
+
+.scheduleNode:hover,
+.scheduleNodeActive {
+  border-color: var(--burgundy);
+  background-color: rgba(84, 29, 42, 0.05);
+}
+
+.nodePip {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--champagne);
+  background-color: var(--ivory);
+  transition: background-color 0.25s ease;
+}
+
+.scheduleNodeActive .nodePip {
+  background-color: var(--burgundy);
+  border-color: var(--burgundy);
+}
+
+.nodeDate {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--burgundy);
+}
+
+.nodeTitle {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+}
+
+.saveAllBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.62rem 1.25rem;
+  border: 1px solid rgba(198, 164, 106, 0.55);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  transition: all 0.3s ease;
+}
+
+.saveAllBtn:hover {
+  background-color: var(--burgundy);
+  border-color: var(--burgundy);
+  color: var(--ivory);
+}
+
+.eventsList {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 1fr;
+  overflow: hidden;
+  border: 1px solid rgba(198, 164, 106, 0.35);
+  transition: border-color 0.4s ease;
+}
+
+.card:hover {
+  border-color: rgba(198, 164, 106, 0.75);
+}
+
+.mediaCol {
+  position: relative;
+}
+
+.mediaFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.cardImg {
+  transition: transform 0.95s var(--ease-editorial) !important;
+}
+
+.card:hover .cardImg {
+  transform: scale(1.04);
+}
+
+.bodyCol {
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.1rem;
+}
+
+.topMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dayLabel {
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+.eventName {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 4vw, 3.25rem);
+  line-height: 1.05;
+}
+
+.description {
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--charcoal-soft);
+  max-width: 48ch;
+}
+
+.detailsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding-top: 1rem;
+  margin-top: 0.35rem;
+  border-top: 1px solid rgba(198, 164, 106, 0.3);
+}
+
+.detailItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.detailLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--charcoal-muted);
+}
+
+.detailValue {
+  font-size: 0.92rem;
+  color: var(--charcoal);
+}
+
+.dressBadge {
+  display: inline-block;
+  padding: 0.22rem 0.6rem;
+  border: 1px solid rgba(198, 164, 106, 0.45);
+  font-size: 0.84rem;
+}
+
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.65rem;
+}
+
+.mapLink,
+.calBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.25rem;
+  border: 1px solid var(--charcoal);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: all 0.35s var(--ease-editorial);
+}
+
+.calBtn {
+  border-color: rgba(198, 164, 106, 0.65);
+}
+
+.mapLink:hover,
+.calBtn:hover {
+  background-color: var(--charcoal);
+  border-color: var(--charcoal);
+  color: var(--ivory);
+}
+
+/* Variant 1: Mehendi — Arched Botanical Frame */
+.variant_arch {
+  background-color: #F4F1EA;
+}
+
+.variant_arch .mediaCol {
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(167, 165, 139, 0.13);
+}
+
+.variant_arch .mediaFrame {
+  aspect-ratio: 3 / 4;
+  max-width: 380px;
+  border-top-left-radius: 50% 34%;
+  border-top-right-radius: 50% 34%;
+  border: 1px solid rgba(198, 164, 106, 0.5);
+}
+
+/* Variant 2: Haldi — Sunlit Offset Soft Beige */
+.variant_offset {
+  background-color: var(--beige);
+}
+
+.variant_offset .mediaCol {
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.variant_offset .mediaFrame {
+  aspect-ratio: 3 / 2;
+  border: 1px solid rgba(198, 164, 106, 0.55);
+}
+
+/* Variant 3: Wedding Ceremony — Featured Deep Burgundy */
+.variant_featured {
+  background-color: var(--burgundy);
+  color: var(--ivory);
+  border-color: rgba(198, 164, 106, 0.55);
+}
+
+.variant_featured .dayLabel {
+  color: #DEC18A;
+}
+
+.variant_featured .description {
+  color: rgba(248, 245, 239, 0.86);
+}
+
+.variant_featured .detailsGrid {
+  border-top-color: rgba(233, 223, 208, 0.22);
+}
+
+.variant_featured .detailLabel {
+  color: #DEC18A;
+}
+
+.variant_featured .detailValue {
+  color: var(--ivory);
+}
+
+.variant_featured .dressBadge {
+  border-color: rgba(222, 193, 138, 0.45);
+}
+
+.variant_featured .mapLink,
+.variant_featured .calBtn {
+  border-color: rgba(233, 223, 208, 0.65);
+  color: var(--ivory);
+}
+
+.variant_featured .mapLink:hover,
+.variant_featured .calBtn:hover {
+  background-color: var(--ivory);
+  border-color: var(--ivory);
+  color: var(--burgundy);
+}
+
+.variant_featured .mediaFrame {
+  aspect-ratio: 4 / 5;
+}
+
+/* Variant 4: Reception — Nocturnal Charcoal */
+.variant_evening {
+  background-color: var(--charcoal);
+  color: var(--ivory);
+}
+
+.variant_evening .dayLabel {
+  color: var(--champagne);
+}
+
+.variant_evening .description {
+  color: rgba(233, 223, 208, 0.84);
+}
+
+.variant_evening .detailsGrid {
+  border-top-color: rgba(198, 164, 106, 0.25);
+}
+
+.variant_evening .detailLabel {
+  color: var(--champagne);
+}
+
+.variant_evening .detailValue {
+  color: var(--ivory);
+}
+
+.variant_evening .mapLink,
+.variant_evening .calBtn {
+  border-color: rgba(198, 164, 106, 0.6);
+  color: var(--ivory);
+}
+
+.variant_evening .mapLink:hover,
+.variant_evening .calBtn:hover {
+  background-color: var(--champagne);
+  border-color: var(--champagne);
+  color: var(--charcoal);
+}
+
+.variant_evening .mediaFrame {
+  aspect-ratio: 4 / 5;
+}
+
+@media (min-width: 600px) {
+  .scheduleGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .detailsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.15rem 1.5rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .card {
+    grid-template-columns: 0.92fr 1.08fr;
+    align-items: stretch;
+  }
+
+  .variant_offset,
+  .variant_featured {
+    grid-template-columns: 1.08fr 0.92fr;
+  }
+
+  .variant_offset .mediaCol,
+  .variant_featured .mediaCol {
+    order: 2;
+  }
+
+  .variant_offset .bodyCol,
+  .variant_featured .bodyCol {
+    order: 1;
+  }
+
+  .variant_featured .mediaFrame,
+  .variant_evening .mediaFrame {
+    height: 100%;
+    min-height: 460px;
+    aspect-ratio: auto;
+  }
+}

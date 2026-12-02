@@ -1,0 +1,49 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  top: -8%;
+  color: var(--champagne);
+  opacity: 0;
+  animation-name: driftDown;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes driftDown {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(26px, 50vh, 0) rotate(110deg);
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(-18px, 108vh, 0) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .petal:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay {
+    display: none;
+  }
+}

@@ -1,0 +1,203 @@
+.section {
+  padding-block: var(--section-space);
+  background-color: var(--ivory);
+  position: relative;
+}
+
+.card {
+  position: relative;
+  border: 1px solid rgba(198, 164, 106, 0.36);
+  background-color: rgba(248, 245, 239, 0.85);
+  padding: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 5vw, 4.5rem);
+  text-align: center;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(84, 29, 42, 0.1);
+  pointer-events: none;
+}
+
+.floralTopLeft,
+.floralBottomRight {
+  position: absolute;
+  width: clamp(90px, 14vw, 138px);
+  color: var(--sage);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.floralTopLeft {
+  top: 1.1rem;
+  left: 1.1rem;
+  transform: rotate(12deg);
+}
+
+.floralBottomRight {
+  bottom: 1.1rem;
+  right: 1.1rem;
+  transform: rotate(192deg);
+}
+
+.sacredHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 1.75rem;
+}
+
+.lotus {
+  width: 78px;
+  color: var(--burgundy);
+  margin-bottom: 0.35rem;
+}
+
+.sanskrit {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  letter-spacing: 0.08em;
+  color: var(--burgundy);
+}
+
+.sanskritSub {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--charcoal-muted);
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 3.9vw, 3rem);
+  line-height: 1.24;
+  color: var(--charcoal);
+  max-width: 26ch;
+  margin-inline: auto;
+}
+
+.rule {
+  width: 200px;
+  color: var(--champagne);
+  margin: 2.2rem auto;
+}
+
+.familiesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.familyBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.portraitArch {
+  position: relative;
+  width: clamp(140px, 24vw, 185px);
+  aspect-ratio: 3 / 4;
+  border-top-left-radius: 50% 34%;
+  border-top-right-radius: 50% 34%;
+  overflow: hidden;
+  border: 1px solid rgba(198, 164, 106, 0.55);
+  margin-bottom: 0.75rem;
+  padding: 4px;
+  background-color: var(--ivory);
+}
+
+.sideLabel {
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+.personName {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 3.6vw, 2.75rem);
+  color: var(--charcoal);
+  line-height: 1.1;
+}
+
+.lineage {
+  font-size: 0.92rem;
+  color: var(--charcoal-soft);
+  max-width: 32ch;
+}
+
+.grandparents {
+  font-size: 0.8rem;
+  color: var(--charcoal-muted);
+  max-width: 34ch;
+}
+
+.cityTag {
+  margin-top: 0.35rem;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--charcoal-muted);
+}
+
+.centerDivider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.centerDivider::before,
+.centerDivider::after {
+  content: '';
+  height: 1px;
+  width: 48px;
+  background-color: rgba(198, 164, 106, 0.5);
+}
+
+.wedsLabel {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--champagne);
+  padding-inline: 0.9rem;
+}
+
+@media (min-width: 768px) {
+  .familiesGrid {
+    grid-template-columns: 1fr auto 1fr;
+    gap: 2rem;
+  }
+
+  .centerDivider {
+    flex-direction: column;
+    height: 140px;
+  }
+
+  .centerDivider::before,
+  .centerDivider::after {
+    width: 1px;
+    height: 44px;
+  }
+
+  .wedsLabel {
+    padding-block: 0.65rem;
+    padding-inline: 0;
+  }
+}
+
+@media (max-width: 540px) {
+  .floralTopLeft,
+  .floralBottomRight {
+    width: 72px;
+    opacity: 0.3;
+  }
+}
