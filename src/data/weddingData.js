@@ -59,7 +59,7 @@ export const WEDDING_CONFIG = {
     conciergePhone: '+91 98290 00000',
     conciergeEmail: 'concierge@aaravandkiara.example',
     image: '/images/story-met.jpg',
-    alt: 'Aarav and Kiara embracing outdoors',
+    alt: 'Aarav and Kiara smiling together under a heritage sandstone arch with an umbrella',
   },
 };
 
@@ -112,7 +112,7 @@ export const HORIZONTAL_SCENES = [
     caption:
       'Rain drummed against heritage basalt arches while a shared love for Rajasthani art sparked our very first conversation.',
     image: '/images/story-met.jpg',
-    alt: 'Couple embracing outdoors in traditional Indian wedding attire',
+    alt: 'Couple smiling beneath a heritage sandstone arch with a monsoon umbrella',
   },
   {
     id: 'scene-2',
@@ -155,7 +155,7 @@ export const STORY_CHAPTERS = [
     description:
       'An unscheduled monsoon downpour brought two strangers beneath the same sandstone gallery awning. What began as a shared umbrella and a quiet debate over contemporary Rajasthani miniatures turned into an evening neither wanted to end.',
     image: '/images/story-met.jpg',
-    alt: 'Couple embracing outdoors in timeless Indian attire',
+    alt: 'Couple standing beneath a heritage sandstone gallery arch in warm monsoon light',
     orientation: 'portrait',
   },
   {

@@ -93,7 +93,7 @@ export default function RsvpSection() {
               src={WEDDING_CONFIG.rsvp.image}
               alt={WEDDING_CONFIG.rsvp.alt}
               sizes="(max-width: 768px) 92vw, 760px"
-              objectPosition="center 26%"
+              objectPosition="center 36%"
             />
           </div>
 

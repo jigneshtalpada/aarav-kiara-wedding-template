@@ -11,59 +11,112 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function HorizontalStorySection() {
   const sectionRef = useRef(null);
+  const viewportRef = useRef(null);
   const trackRef = useRef(null);
   const progressRef = useRef(null);
   const [activeScene, setActiveScene] = useState(0);
 
   useEffect(() => {
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const viewport = viewportRef.current;
+    const track = trackRef.current;
+    if (!viewport || !track) return undefined;
 
-    if (prefersReducedMotion) return undefined;
+    const total = HORIZONTAL_SCENES.length;
+    let rafId = null;
 
-    const mm = gsap.matchMedia();
+    const syncMobileProgress = () => {
+      rafId = null;
+      if (window.innerWidth >= 960) return;
 
-    mm.add('(min-width: 960px)', () => {
-      const track = trackRef.current;
-      if (!track) return undefined;
+      const viewportRect = viewport.getBoundingClientRect();
+      const viewportCenter = viewportRect.left + viewportRect.width / 2;
+      const slides = Array.from(track.children);
 
-      const total = HORIZONTAL_SCENES.length;
-      const tween = gsap.to(track, {
-        xPercent: -((total - 1) / total) * 100,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          pin: true,
-          scrub: 0.8,
-          snap: {
-            snapTo: 1 / (total - 1),
-            duration: { min: 0.25, max: 0.6 },
-            ease: 'power2.inOut',
-          },
-          end: () => `+=${window.innerWidth * (total - 1) * 0.72}`,
-          onUpdate: (self) => {
-            const idx = Math.min(
-              total - 1,
-              Math.round(self.progress * (total - 1))
-            );
-            setActiveScene(idx);
-            if (progressRef.current) {
-              progressRef.current.style.transform = `scaleX(${Math.max(
-                0.08,
-                self.progress
-              )})`;
-            }
-          },
-        },
+      let closestIdx = 0;
+      let minDistance = Number.POSITIVE_INFINITY;
+
+      slides.forEach((slide, idx) => {
+        const rect = slide.getBoundingClientRect();
+        const slideCenter = rect.left + rect.width / 2;
+        const dist = Math.abs(slideCenter - viewportCenter);
+        if (dist < minDistance) {
+          minDistance = dist;
+          closestIdx = idx;
+        }
       });
 
-      return () => {
-        tween.kill();
-      };
-    });
+      setActiveScene(closestIdx);
 
-    return () => mm.revert();
+      if (progressRef.current) {
+        const maxScroll = viewport.scrollWidth - viewport.clientWidth;
+        const scrollRatio =
+          maxScroll > 0
+            ? Math.min(1, Math.max(0, viewport.scrollLeft / maxScroll))
+            : 0;
+        const base = 1 / total;
+        const fill = base + scrollRatio * (1 - base);
+        progressRef.current.style.transform = `scaleX(${fill})`;
+      }
+    };
+
+    const onViewportScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(syncMobileProgress);
+    };
+
+    syncMobileProgress();
+    viewport.addEventListener('scroll', onViewportScroll, { passive: true });
+    window.addEventListener('resize', onViewportScroll, { passive: true });
+
+    const prefersReducedMotion =
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let mm;
+    if (!prefersReducedMotion) {
+      mm = gsap.matchMedia();
+
+      mm.add('(min-width: 960px)', () => {
+        const tween = gsap.to(track, {
+          xPercent: -((total - 1) / total) * 100,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            pin: true,
+            scrub: 0.8,
+            snap: {
+              snapTo: 1 / (total - 1),
+              duration: { min: 0.25, max: 0.6 },
+              ease: 'power2.inOut',
+            },
+            end: () => `+=${window.innerWidth * (total - 1) * 0.72}`,
+            onUpdate: (self) => {
+              const idx = Math.min(
+                total - 1,
+                Math.round(self.progress * (total - 1))
+              );
+              setActiveScene(idx);
+              if (progressRef.current) {
+                progressRef.current.style.transform = `scaleX(${Math.max(
+                  0.08,
+                  self.progress
+                )})`;
+              }
+            },
+          },
+        });
+
+        return () => {
+          tween.kill();
+        };
+      });
+    }
+
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      viewport.removeEventListener('scroll', onViewportScroll);
+      window.removeEventListener('resize', onViewportScroll);
+      mm?.revert();
+    };
   }, []);
 
   return (
@@ -85,7 +138,7 @@ export default function HorizontalStorySection() {
         </div>
       </div>
 
-      <div className={styles.viewport}>
+      <div ref={viewportRef} className={styles.viewport}>
         <div
           ref={trackRef}
           className={styles.track}
